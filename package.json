@@ -2,12 +2,12 @@
   "name": "backend-course-2025-5",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "main.js",
   "scripts": {
-    "dev": "nodemon index.js"
+    "dev": "nodemon -- index.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Maksym bc2025-5",
   "license": "ISC",
   "dependencies": {
     "commander": "^14.0.2",
