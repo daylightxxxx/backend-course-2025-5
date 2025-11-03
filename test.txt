@@ -1,0 +1,31 @@
+# Тестування проксі-сервера
+
+# Запуск сервера
+npm run dev -- -h localhost -p 3000 -c ./cache
+
+# Тестування GET (перший раз - завантаження з http.cat)
+curl -v http://localhost:3000/200
+
+# Тестування GET (другий раз - з кешу)
+curl -v http://localhost:3000/200
+
+# Збереження картинки в файл
+curl http://localhost:3000/404 --output test-404.jpg
+
+# Тестування PUT (завантаження власної картинки)
+curl -X PUT http://localhost:3000/500 --data-binary @test-404.jpg
+
+# Тестування DELETE
+curl -X DELETE http://localhost:3000/500
+
+# Тестування DELETE для неіснуючого файлу (404)
+curl -X DELETE http://localhost:3000/999
+
+# Тестування неіснуючого коду (404 від http.cat)
+curl -v http://localhost:3000/999
+
+# Тестування неправильного методу (405)
+curl -X POST http://localhost:3000/200
+
+# Перегляд у браузері
+# Відкрийте: http://localhost:3000/200
