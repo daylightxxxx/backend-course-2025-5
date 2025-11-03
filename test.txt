@@ -1,31 +1,51 @@
-# Тестування проксі-сервера
+# КОМАНДИ ДЛЯ ТЕСТУВАННЯ ПРОКСІ-СЕРВЕРА
 
 # Запуск сервера
 npm run dev -- -h localhost -p 3000 -c ./cache
 
-# Тестування GET (перший раз - завантаження з http.cat)
-curl -v http://localhost:3000/200
+# ТЕСТУВАННЯ GET
 
-# Тестування GET (другий раз - з кешу)
-curl -v http://localhost:3000/200
+# Перший запит - завантажить з http.cat і збереже в кеш
+curl http://localhost:3000/200 -o 200.jpg
 
-# Збереження картинки в файл
-curl http://localhost:3000/404 --output test-404.jpg
+# Другий запит - візьме з кешу
+curl http://localhost:3000/200 -o 200-cached.jpg
 
-# Тестування PUT (завантаження власної картинки)
-curl -X PUT http://localhost:3000/500 --data-binary @test-404.jpg
+# Інші коди
+curl http://localhost:3000/404 -o 404.jpg
+curl http://localhost:3000/500 -o 500.jpg
+curl http://localhost:3000/418 -o 418.jpg
 
-# Тестування DELETE
-curl -X DELETE http://localhost:3000/500
 
-# Тестування DELETE для неіснуючого файлу (404)
+# ТЕСТУВАННЯ PUT
+
+# Завантажити свою картинку в кеш
+curl -X PUT http://localhost:3000/999 --data-binary @200.jpg
+
+# Перевірити що картинка збережена
+curl http://localhost:3000/999 -o 999.jpg
+
+
+# ТЕСТУВАННЯ DELETE
+
+# Видалити картинку з кешу
+curl -X DELETE http://localhost:3000/200
+
+# Спробувати видалити неіснуючу (має повернути 404)
 curl -X DELETE http://localhost:3000/999
 
-# Тестування неіснуючого коду (404 від http.cat)
-curl -v http://localhost:3000/999
+# ТЕСТУВАННЯ ПОМИЛОК
 
-# Тестування неправильного методу (405)
+# Неправильний метод - має повернути 405
 curl -X POST http://localhost:3000/200
 
-# Перегляд у браузері
-# Відкрийте: http://localhost:3000/200
+# Неіснуючий код - має повернути 404
+curl http://localhost:3000/999
+
+
+# ТЕСТУВАННЯ У БРАУЗЕРІ
+
+# Просто відкрийте у браузері:
+# http://localhost:3000/200
+# http://localhost:3000/404
+# http://localhost:3000/418
